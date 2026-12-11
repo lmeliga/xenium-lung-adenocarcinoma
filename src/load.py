@@ -2,35 +2,37 @@
 # Load Packages #
 #################
 
-import scanpy as sc 
+from spatialdata_io import xenium
 
 #########
 # Paths #
 #########
 
-pathToRawData = "data/raw/"
-pathToProcessedData = "data/processed/"
+pathToXeniumDir = "data/raw/"
+pathToOutput = "data/processed/"
 
-######################
-# Import Xenium data #
-######################
+###########################
+# AnnData object creation #
+###########################
 
-# to create anndata object, function read_10x_(mtx or h5) needed
-# The function looks for matrix.mtx.gz, features.tsv.gz and barcodes.tsv.gz. 
+# Load xenium data
+print("Loading Xenium data with spatialdata_io...")
+sdata = xenium(pathToXeniumDir)  # sdata is an object that has all data organized. Data container (images, spatial coordinates, gene expression, tables...)
+print("Done !\n")
 
-# Create anndata object
-print("Creating anndata object")
-adata = sc.read_10x_h5(pathToRawData + "cell_feature_matrix.h5")
+# Extracting data
+print("Extracting AnnData table...")
+adata = sdata["table"].copy()
+print("Done !\n")
 
-# Alternative 
-print("Creating anndata object")
-# adata = sc.read_10x_mtx(pathToData + "cell_feature_matrix/") # The files need to be extracted from cell_feature_matrix.tar.gz beforehand 
-
-# Check anndata object
-print("Checking anndata object")
+# Checking AnnData object
+print("Checking AnnData object:")
 print(adata)
+print("\n")
 
-# Save anndata object
-print("Saving anndata object")
-adata.write_h5ad(pathToProcessedData + 'xenium_adata.h5ad')
+# Saving AnnData object
+print("Saving AnnData object...")
+adata.write_h5ad(pathToOutput + 'xenium_adata.h5ad')
+print("Done !\n")
 
+print("Your data are ready for analysis.")
