@@ -48,8 +48,6 @@ The pipeline follows the methodological recommendations of **Salas et al. (2025)
 
 ## 4. Results Overview
 
-> *Note: UMAP figures initially exported as `.pdf` in the notebooks can also be saved as `.png` in `figures/` for direct rendering on GitHub.*
-
 ### Quality Control & Spatial Metrics
 ![Xenium QC Metrics](figures/qc_metrics_xenium.png)
 *Distribution of total counts, detected genes, cell areas, size/depth bias (transcript density), and spatial mapping of total transcript counts.*
