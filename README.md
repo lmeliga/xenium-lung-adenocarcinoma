@@ -107,5 +107,5 @@ The pipeline follows the methodological recommendations of **Salas et al. (2025)
 │   └── conda_xenium_Salas2025.yml    # Salas et al. (2025) environment (xb, scanpy)
 ├── figures/                  # Generated figures (.png / .pdf)
 ├── notebooks/                # Analysis notebooks (QC, clustering, annotation, sub-clustering)
-├── tables/                   # Panel metadata (Xenium_hLung_v1_metadata.csv)
+├── tables/                   # Panel metadata and results for exploration (Xenium_hLung_v1_metadata.csv)
 └── load.py                   # Initial data loading script via spatialdata_io
