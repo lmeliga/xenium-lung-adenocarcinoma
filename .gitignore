@@ -223,8 +223,16 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Data
+# Data
 data/*
 !data/README.md
+!data/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
 *.h5ad
 
 # Figures
@@ -232,3 +240,4 @@ figures/*
 
 # Tables
 tables/*
+!tables/.gitkeep
